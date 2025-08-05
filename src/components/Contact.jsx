@@ -33,26 +33,22 @@ function Contact() {
       return;
     }
 
-    // Combine prefix and name for full name
-    const fullName = `${prefix} ${name}`;
-
-        emailjs.send(
+    emailjs
+      .send(
         "service_541y2yq",
         "template_8nrsbxb",
         {
-            name: `${form.prefix} ${form.name}`,
-            email: form.email,
-            mobile: `+91${form.mobile}`,
-            message: form.message
+          name: `${prefix} ${name}`,
+          email: email,
+          mobile: `+91${mobile}`,
+          message: message,
         },
         "d3jSIX88KvcI5gLCh"
-        )
+      )
       .then(() => {
-        setSuccess(`✅ Thank you, ${form.prefix} ${form.name}! We have received your message and will contact you shortly.`);
+        setSuccess(`✅ Thank you, ${prefix} ${name}! We will contact you shortly.`);
         setForm({ prefix: "Mr", name: "", email: "", mobile: "", message: "" });
-        setTimeout(() => {
-        setSuccess("");
-      }, 5000);
+        setTimeout(() => setSuccess(""), 5000);
       })
       .catch((err) => {
         console.error(err);
@@ -61,18 +57,20 @@ function Contact() {
   };
 
   return (
-    <section id="contact" className="py-6 bg-black text-white px-4 text-center">
-      <h2 className="text-4xl font-bold mb-10 animate-fadeIn">Contact Us</h2>
+    <section id="contact" className="py-10 px-4 bg-black text-white text-center">
+      <h2 className="text-3xl sm:text-4xl font-bold mb-8 animate-fadeIn">Contact Us</h2>
 
-      <form onSubmit={handleSubmit} className="max-w-xl mx-auto grid gap-6 animate-fadeUp">
-
+      <form
+        onSubmit={handleSubmit}
+        className="max-w-2xl mx-auto grid gap-6 animate-fadeUp text-left"
+      >
         {/* Name with Prefix */}
-        <div className="flex gap-2">
+        <div className="flex flex-col sm:flex-row gap-3">
           <select
             name="prefix"
             value={form.prefix}
             onChange={handleChange}
-            className="w-1/4 p-3 rounded-lg bg-gray-900 text-white border border-gray-700 focus:ring-2 focus:ring-red-500"
+            className="w-full sm:w-1/4 p-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:ring-2 focus:ring-red-500"
           >
             <option>Mr</option>
             <option>Mrs</option>
@@ -84,7 +82,7 @@ function Contact() {
             placeholder="Your Name"
             value={form.name}
             onChange={handleChange}
-            className="w-3/4 p-3 rounded-lg bg-gray-900 text-white border border-gray-700 focus:ring-2 focus:ring-red-500"
+            className="w-full sm:w-3/4 p-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:ring-2 focus:ring-red-500"
           />
         </div>
 
@@ -95,21 +93,21 @@ function Contact() {
           placeholder="Your Email"
           value={form.email}
           onChange={handleChange}
-          className="p-3 rounded-lg bg-gray-900 text-white border border-gray-700 focus:ring-2 focus:ring-red-500"
+          className="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:ring-2 focus:ring-red-500"
         />
 
-        {/* Mobile with +91 prefix */}
-        <div className="flex">
-          <span className="p-3 bg-gray-800 text-white border border-gray-700 rounded-l-lg flex items-center">
+        {/* Mobile */}
+        <div className="flex flex-col sm:flex-row">
+          <div className="flex items-center sm:w-1/6 p-3 bg-gray-800 border border-gray-700 rounded-t-lg sm:rounded-l-lg sm:rounded-r-none text-white justify-center">
             +91
-          </span>
+          </div>
           <input
             type="tel"
             name="mobile"
             placeholder="Your Mobile Number"
             value={form.mobile}
             onChange={handleChange}
-            className="flex-1 p-3 rounded-r-lg bg-gray-900 text-white border-t border-b border-r border-gray-700 focus:ring-2 focus:ring-red-500"
+            className="flex-1 p-3 rounded-b-lg sm:rounded-r-lg sm:rounded-l-none bg-gray-900 border border-gray-700 text-white focus:ring-2 focus:ring-red-500"
           />
         </div>
 
@@ -119,16 +117,17 @@ function Contact() {
           placeholder="Your Message"
           value={form.message}
           onChange={handleChange}
-          className="p-3 h-32 resize-none rounded-lg bg-gray-900 text-white border border-gray-700 focus:ring-2 focus:ring-red-500"
+          className="p-3 h-32 resize-none rounded-lg bg-gray-900 border border-gray-700 text-white focus:ring-2 focus:ring-red-500"
         ></textarea>
 
-        {/* Error or Success */}
+        {/* Feedback */}
         {error && <p className="text-red-500 font-medium">{error}</p>}
         {success && <p className="text-green-500 font-medium">{success}</p>}
 
+        {/* Submit Button */}
         <button
           type="submit"
-          className="bg-red-600 hover:bg-red-700 cursor-pointer text-white py-3 rounded-lg font-semibold shadow-md hover:shadow-lg transition duration-300"
+          className="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-lg font-semibold shadow-md hover:shadow-lg transition duration-300"
         >
           Send
         </button>

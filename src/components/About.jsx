@@ -2,11 +2,15 @@ function About() {
   return (
     <section
       id="about"
-      className="bg-black text-white text-center px-4 py-10"
+      className="bg-black text-white text-center px-4 py-10 sm:py-14 md:py-20"
     >
-      <h2 className="text-4xl font-bold text-white mb-6">About Us</h2>
+      {/* Heading */}
+      <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-8">
+        About Us
+      </h2>
 
-      <div className="max-w-3xl mx-auto text-gray-300 text-lg leading-relaxed">
+      {/* Content */}
+      <div className="max-w-4xl mx-auto text-gray-300 text-base sm:text-lg md:text-xl leading-relaxed">
         <p className="mb-6">
           <strong className="text-white">Gym Fit Health & Fitness Club</strong> is more than just a gym — it's a community
           focused on helping individuals transform their lives through fitness, discipline, and
@@ -20,7 +24,10 @@ function About() {
           CrossFit, Yoga, Zumba, Personal Training, and Nutritional Coaching.
         </p>
 
-        <h3 className="text-4xl font-bold text-red-600 mb-2 mt-8">Our Aim</h3>
+        {/* Aim */}
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-red-600 mb-4 mt-10">
+          Our Aim
+        </h3>
         <p>
           To inspire and empower individuals to lead healthier, happier lives by providing
           high-quality fitness services, a supportive atmosphere, and constant motivation — one rep,

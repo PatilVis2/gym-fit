@@ -33,43 +33,42 @@ function Hero() {
       className="h-screen relative flex items-center justify-center text-white bg-cover bg-center transition-all duration-700"
       style={{ backgroundImage: `url(${images[current]})` }}
     >
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-opacity-50 z-0" />
+      {/* Dark Overlay */}
+      <div className="absolute inset-0 bg-black/60 z-0" />
 
       {/* Arrows */}
       <button
         onClick={prevSlide}
-        className="absolute left-4 md:left-10 top-1/2 transform -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full z-10 transition"
+        className="absolute left-4 sm:left-6 md:left-10 top-1/2 transform -translate-y-1/2 bg-black/70 hover:bg-black/90 text-white p-2 rounded-full z-10 transition"
       >
-        <ChevronLeft size={28} />
+        <ChevronLeft size={24} />
       </button>
-
       <button
         onClick={nextSlide}
-        className="absolute right-4 md:right-10 top-1/2 transform -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full z-10 transition"
+        className="absolute right-4 sm:right-6 md:right-10 top-1/2 transform -translate-y-1/2 bg-black/70 hover:bg-black/90 text-white p-2 rounded-full z-10 transition"
       >
-        <ChevronRight size={28} />
+        <ChevronRight size={24} />
       </button>
 
       {/* Hero Content */}
-      <div className="relative z-10 text-center px-6 animate-fadeIn">
-        <h1 className="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-xl">
+      <div className="relative z-10 text-center px-4 sm:px-6 md:px-10 animate-fadeIn">
+        <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-3 sm:mb-4 drop-shadow-xl">
           Transform Your Body
         </h1>
-        <p className="text-lg md:text-xl mb-8 drop-shadow-md">
+        <p className="text-sm sm:text-lg md:text-xl mb-6 sm:mb-8 drop-shadow-md">
           With Professional Trainers and Modern Equipment
         </p>
 
         {/* Buttons */}
-        <div className="flex flex-col gap-4 items-center">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link to="/contact">
-            <button className="px-8 py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-full shadow-lg transition">
+            <button className="px-6 sm:px-8 py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-full shadow-lg transition">
               Join Now
             </button>
           </Link>
 
           <Link to="/contact">
-            <button className="px-6 py-2 text-white border-2 border-white hover:border-red-500 hover:text-red-400 rounded-full font-semibold transition pulse-button">
+            <button className="px-5 sm:px-6 py-2 border-2 border-white hover:border-red-500 text-white hover:text-red-400 font-semibold rounded-full transition">
               Book Your 2 Days Free Trial
             </button>
           </Link>
@@ -77,7 +76,7 @@ function Hero() {
       </div>
 
       {/* Navigation Dots */}
-      <div className="absolute bottom-8 flex space-x-3 z-10">
+      <div className="absolute bottom-6 flex justify-center space-x-3 z-10">
         {images.map((_, index) => (
           <button
             key={index}
