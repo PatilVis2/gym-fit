@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+#root {
+    margin: 0 auto;
+    padding: 0px !important;
+    text-align: center;
+}
+/* Custom animation for Gym Fit title with gradient and background shadow */
+@layer components {
+  .gymfit-animate {
+    @apply text-transparent bg-clip-text font-bold text-3xl drop-shadow-xl;
+    animation: fadeColor 2s ease-in-out forwards;
+    background-image: linear-gradient(to right, #ef4444, #ff9e59, #ffcc00);
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* soft dark bg shadow */
+  }
+}
+
+@keyframes fadeColor {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseColor {
+  0% {
+    background-color: #3b82f6; 
+  }
+  25% {
+    background-color: #2563eb; /* blue-600 */
+  }
+  50% {
+    background-color: #1d4ed8; /* blue-700 */
+  }
+  75% {
+    background-color: #2563eb; /* blue-600 */
+  }
+  100% {
+    background-color: #3b82f6; /* blue-500 */
+  }
+}
+
+.pulse-button {
+  animation: pulseColor 2s infinite;
+  transition: all 0.3s ease;
+}
+
+.shadow-top-white {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.25), transparent);
+  height: 2px;
+  filter: blur(1px) ;
+}
+
